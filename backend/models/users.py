@@ -1,7 +1,7 @@
 from sqlalchemy import Integer, String, DateTime
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
-from ..db.base import Base
+from ..db.session import Base
 from datetime import datetime
 
 class User(Base):

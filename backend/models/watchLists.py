@@ -1,7 +1,7 @@
 from sqlalchemy import Integer, ForeignKey, DateTime
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
-from ..db.base import Base
+from ..db.session import Base
 from datetime import datetime
     
 class WatchList(Base):
@@ -14,5 +14,5 @@ class WatchList(Base):
     added_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
     
     #связи
-    user: Mapped['User'] = relationship('User', back_populates='wathcLists')
+    user: Mapped['User'] = relationship('User', back_populates='watchList')
     

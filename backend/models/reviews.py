@@ -1,7 +1,7 @@
 from sqlalchemy import Integer, ForeignKey, DateTime, CheckConstraint, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
-from ..db.base import Base
+from ..db.session import Base
 from datetime import datetime
 
 class Review(Base):
@@ -19,5 +19,5 @@ class Review(Base):
     user: Mapped['User'] = relationship('User', back_populates='reviews')
     
     # условие для поля rating
-    __table_args__ = (CheckConstraint('rating >=1 AND rating <=10', name = 'check_rating_range'))
+    __table_args__ = (CheckConstraint('rating >=1 AND rating <=10', name = 'check_rating_range'),)
     

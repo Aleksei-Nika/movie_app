@@ -1,5 +1,5 @@
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine, AsyncSession
-from base import Base
+from sqlalchemy.orm import DeclarativeBase
 import os 
 
 DATABASE_URL = f"sqlite+aiosqlite:///{os.path.join(os.path.dirname(__file__), 'movie.db')}"
@@ -26,6 +26,9 @@ async def get_db() -> AsyncSession:
             raise
         finally: 
             await session.close()
+
+class Base(DeclarativeBase):
+    pass
 
 async def init_db():
     async with engine.begin() as conn:
